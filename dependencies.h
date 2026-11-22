@@ -1,6 +1,6 @@
 #include "terminal.h"
-#include "renderer.h"
-#include "file_reader.h"
+#include "ui.h"
+#include "engine.h"
 
 #include <termios.h>
 #include <iostream>
@@ -10,3 +10,7 @@
 #include <string>
 #include <string_view>
 #include <sys/ioctl.h>
+#include <unistd.h>
+#include <poll.h>
+#include <cerrno>
+#include <unordered_map>

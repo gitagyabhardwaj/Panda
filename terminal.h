@@ -17,14 +17,20 @@
 #define CURSOR_HOME     "\033[H"
 
 #define CLEAR_LINE      "\033[K"
+#define CLEAR_LINE_LEFT "\033[K"
 #define CLEAR_SCREEN    "\033[2J"
 
 #define BOLD            "\033[1m"
 #define DIM             "\033[2m"
 #define INVERT          "\033[7m"
 
+
 inline std::string move_cursor_to(int x, int y) {
     return "\033[" + std::to_string(y) + ";" + std::to_string(x) + "H";
 }
 
 void get_col_row(int &cols, int &rows);
+
+void enable_raw_mode(termios &old);
+
+void set_poll_fd(pollfd pfd[]);

@@ -6,9 +6,14 @@
 std::vector<std::string_view> file_reader(const std::string &filename, std::string &stream){
 
     std::vector<std::string_view> data;
+    std::fstream file;
+    file.open(filename, std::ios::ate | std::ios::binary | std::ios::in);
 
-    
-    std::fstream file(filename, std::ios::ate | std::ios::binary | std::ios::in | std::ios::out);
+    if(!file.is_open()){
+        file.open(filename, std::ios::out);
+        file.close();
+        file.open(filename, std::ios::ate | std::ios::in | std::ios::binary);
+    }
 
 
 

@@ -17,7 +17,7 @@ void get_col_row(int &cols, int &rows){
 
 void enable_raw_mode(termios &old){
     termios terminal_new;
-    tcgetattr(STDOUT_FILENO, &old);
+    tcgetattr(STDIN_FILENO, &old);
     terminal_new = old;
     terminal_new.c_cc[VMIN] = 0;
     terminal_new.c_cc[VTIME] = 1;

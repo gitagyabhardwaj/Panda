@@ -21,8 +21,9 @@ int main(){
     pollfd pfd[1];
     set_poll_fd(pfd);
 
-    Cursor cursor{1,1}; 
+    Cursor cursor{1,2}; 
     winsize w;
+    ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
 
 
     std::string main_content;
@@ -33,8 +34,13 @@ int main(){
     while(true){
         draw(data, cursor.x, cursor.y);
         int input = read_input(pfd);
-        move_cursor(cursor.x, cursor.y, input, w);
-
+        while(input>=500 || input == 0){
+            move_cursor(cursor.x, cursor.y, input, w);
+            input = read_input(pfd);
+        }
+    
+        if(input == 81 || input == 113)
+            break;
     }
     
 

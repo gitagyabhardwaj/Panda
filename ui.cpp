@@ -15,8 +15,8 @@ void draw(std::vector<std::string_view> &data, int& x, int &y){
 
     }
 
-    output += move_cursor_to(data.back().size(),data.size()+1) + SHOW_CURSOR;
-    x = data.back().size(); y = data.size()+1;
+    output += move_cursor_to(x,y) + SHOW_CURSOR;
+    
 
     std::cout<<output<<std::flush;
 
@@ -48,18 +48,19 @@ int read_input(pollfd pfd[]){
 
 void move_cursor(int &x, int &y, int &code, winsize &w){
     switch(code){
-        case 500:
-            if(y-1<1) return;
-            else move_cursor_to(x,--y);
-            break;
-        case 501:if(y+1>w.ws_row) return;
-                 else move_cursor_to(x, ++y);
+        case up:
+                    if(y-1<2) return;
+                    else std::cout<<move_cursor_to(x,--y)<<std::flush;
+                    break;
+        case down:if(y+1>w.ws_row) return;
+                 else std::cout<<move_cursor_to(x, ++y)<<std::flush;
                  break;
-        case 502:if(x-1<0) return;
-                 else move_cursor_to(--x, y);
+        case left:if(x-1<1) return;
+                 else std::cout<<move_cursor_to(--x, y)<<std::flush;
                  break;
-        case 503:if(x+1>w.ws_col) return;
-                 else move_cursor_to(++x, y);
+        case right:if(x+1>w.ws_col) return;
+                 else std::cout<<move_cursor_to(++x, y)<<std::flush;
+                 break;
         default: return;
     }
 }

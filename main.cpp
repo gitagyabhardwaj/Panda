@@ -7,8 +7,6 @@
 
 int main(){
 
-
-
     std::string filename;
     std::cout<<"enter filename: ";
     std::cin>>filename;
@@ -25,14 +23,13 @@ int main(){
     winsize w;
     ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
 
-
-    std::string main_content;
-    std::vector<std::string_view> data = file_reader(filename, main_content);
+//our main piece tree object
+    piece_tree stream(file_reader(filename));
 
 
 
     while(true){
-        draw(data, cursor.x, cursor.y);
+       // draw(stream.root(), cursor.x, cursor.y, w);
         int input = read_input(pfd);
         while(input>=500 || input == 0){
             move_cursor(cursor.x, cursor.y, input, w);

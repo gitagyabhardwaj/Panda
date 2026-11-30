@@ -1,6 +1,5 @@
-#include "terminal.h"
-#include "ui.h"
-#include "engine.h"
+#pragma once
+
 
 #include <termios.h>
 #include <iostream>
@@ -14,3 +13,9 @@
 #include <poll.h>
 #include <cerrno>
 #include <unordered_map>
+
+
+
+#include "terminal.h"
+#include "engine.h"
+#include "ui.h"

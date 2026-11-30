@@ -1,14 +1,13 @@
 #include "dependencies.h"
 
-void draw(std::vector<std::string_view> &data, int& x, int &y){
+void draw(piece_tree* p_tree, int& x, int &y, winsize& w){
     std::string output;
-    winsize w;
-    ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
+    
     
 
-    output += HIDE_CURSOR + move_cursor_to(w.ws_col/2-5, 1) + YELLOW + "PANDA" + RESET +"\r\n" + move_cursor_to(0, 2);
+    output += HIDE_CURSOR + move_cursor_to(w.ws_col/2-5, 1) + YELLOW + "PANDA" + RESET +"\r\n" + move_cursor_to(1, 2);
 
-    for(int i = 0; i<data.size(); i++){
+    for(int i = 0; i<stream.size(); i++){
         output += data[i];
         output +=CLEAR_LINE_LEFT;
         output+= "\r\n";

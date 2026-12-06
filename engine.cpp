@@ -67,6 +67,4 @@ void piece_tree::dfs(std::string& output, const node* root)const{
         if(root->right!=nullptr){
             dfs(output, root->right);
         }
-
-
-        }
+}

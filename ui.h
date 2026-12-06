@@ -8,8 +8,8 @@ struct Cursor{
 };
 
 
-void draw(piece_tree* p_tree, int &x, int &y, winsize& w);
+void draw(std::string_view stream, int x, int y, winsize& w);
 
 int read_input(pollfd pfd[]);
 
-void move_cursor(int &x, int &y, int &code, winsize &w);
+void move_cursor(int &x, int &y, int &code, winsize &w, piece_tree& p_tree);

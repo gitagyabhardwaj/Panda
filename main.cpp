@@ -26,18 +26,23 @@ int main(){
 //our main piece tree object
     piece_tree stream(file_reader(filename));
 
-
+    std::string output;
+    stream.dfs(output, stream.root());
+    draw(output, cursor.x, cursor.y, w);
 
     while(true){
-       // draw(stream.root(), cursor.x, cursor.y, w);
+        
         int input = read_input(pfd);
-        while(input>=500 || input == 0){
-            move_cursor(cursor.x, cursor.y, input, w);
-            input = read_input(pfd);
-        }
-    
-        if(input == 81 || input == 113)
+        if(input>=500 || input == 0){
+            move_cursor(cursor.x, cursor.y, input, w, stream);
+        } 
+        else if(input == 81 || input == 113)
             break;
+        else{
+
+        }
+
+
     }
     
 
